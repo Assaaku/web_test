@@ -1,0 +1,66 @@
+import { useEffect, useMemo, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useCourses } from "./_useCourses";
+
+export default function CourseList() {
+  const { all, remove } = useCourses();
+  const navigate = useNavigate();
+  const [courses, setCourses] = useState([]);
+
+  useEffect(() => setCourses(all()), []);
+
+  const handleDelete = (id, name) => {
+    if (confirm(`“${name}” устгах уу?`)) {
+      remove(id);
+      setCourses(all());
+    }
+  };
+
+  return (
+    
+    <div className="bg-white rounded-2xl shadow-md p-6 space-y-4">
+        {/* <CourseBreadcrumb /> */}
+      <h2 className="text-xl font-semibold text-slate-800">📚 Хичээлүүдийн жагсаалт</h2>
+
+      {courses.length === 0 ? (
+        <p className="text-slate-500 italic">
+          Хичээл олдсонгүй.{" "}
+          <Link to="/team1/courses/create" className="text-blue-600 hover:underline">
+            Шинэ хичээл үүсгэх
+          </Link>
+        </p>
+      ) : (
+        <ul className="space-y-3">
+          {courses.map((x) => (
+            <li
+              key={x.id}
+              onClick={() => navigate(`/team1/courses/${x.id}`)}
+              className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-slate-50 border rounded-xl p-4 hover:bg-blue-50 cursor-pointer transition"
+            >
+              <div className="flex-1">
+                <h3 className="font-semibold text-slate-800">
+                  {x.name}{" "}
+                  {x.clone_id && <span className="text-xs text-slate-500 ml-1">🧬 Clone</span>}
+                </h3>
+                <p className="text-sm text-slate-600">
+                  {x.code} — {x.teacher} — {x.semester}
+                </p>
+              </div>
+              <div onClick={(e) => e.stopPropagation()} className="flex gap-3">
+                <Link to={`/team1/courses/${x.id}/edit`} className="text-amber-600 hover:underline text-sm">
+                  Засах
+                </Link>
+                <button
+                  onClick={() => handleDelete(x.id, x.name)}
+                  className="text-rose-600 hover:underline text-sm"
+                >
+                  Устгах
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
