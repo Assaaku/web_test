@@ -18,7 +18,7 @@ import EditLesson from "./pages/EditLesson";
 import SchoolsList from "./pages/SchoolsList";
 import SchoolCreate from "./pages/SchoolCreate";
 import SchoolView from "./pages/SchoolView";
-import SchoolReport from "./pages/SchoolReport"; 
+import SchoolReport from "./pages/SchoolReport";
 import SchoolEdit from "./pages/SchoolEdit";
 
 export default function Index() {
@@ -46,20 +46,17 @@ export default function Index() {
           <Route path="courses/:course_id/lessons/:lesson_id/edit" element={<EditLesson />} />
 
           {/* === SCHOOLS === */}
+          {/* cleaned after previous merge conflict to keep relative paths only */}
           <Route path="schools" element={<SchoolsList />} />
           <Route path="schools/create" element={<SchoolCreate />} />
           <Route path="schools/:school_id" element={<SchoolView />} />
-<<<<<<< HEAD
-          <Route path="/report" element={<SchoolReport />} />
-          <Route path="/schools/:school_id/edit" element={<SchoolEdit />} />   
-=======
->>>>>>> b1699c786bc8788e6ea9b3a0e19fa4a506fc952f
+          <Route path="schools/:school_id/report" element={<SchoolReport />} />
+          <Route path="schools/:school_id/edit" element={<SchoolEdit />} />
+
+          {/* === FALLBACK === */}
+          <Route path="*" element={<Navigate to="courses" replace />} />
         </Routes>
       </main>
     </div>
   );
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> b1699c786bc8788e6ea9b3a0e19fa4a506fc952f
