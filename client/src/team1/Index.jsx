@@ -51,6 +51,9 @@ export default function Index() {
           <Route path="schools/:school_id" element={<SchoolView />} />
           <Route path="schools/:school_id/report" element={<SchoolReport />} />
           <Route path="schools/:school_id/edit" element={<SchoolEdit />} />
+
+          {/* === FALLBACK === */}
+          <Route path="*" element={<Navigate to="courses" replace />} />
         </Routes>
       </main>
     </div>
