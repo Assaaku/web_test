@@ -46,6 +46,7 @@ export default function Index() {
           <Route path="courses/:course_id/lessons/:lesson_id/edit" element={<EditLesson />} />
 
           {/* === SCHOOLS === */}
+          {/* cleaned after previous merge conflict to keep relative paths only */}
           <Route path="schools" element={<SchoolsList />} />
           <Route path="schools/create" element={<SchoolCreate />} />
           <Route path="schools/:school_id" element={<SchoolView />} />
