@@ -1,4 +1,4 @@
-const BASE_URL = "https://todu.mn/bs/lms/v1";
+import { BASE_URL } from "../../../utils/apiConfig";
 
 // Cache the first available school so repeated calls don't keep hitting the API.
 let cachedSchoolId = null;

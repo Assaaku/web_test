@@ -1,4 +1,4 @@
-const BASE_URL = "https://todu.mn/bs/lms/v1";
+import { BASE_URL } from "./apiConfig";
 
 const refreshToken = (refresh_token) =>
   fetch(`${BASE_URL}/token/refresh`, {
