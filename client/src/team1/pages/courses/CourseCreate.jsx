@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCourses } from "./_useCourses";
 
 export default function CourseCreate() {
-  const { add, all } = useCourses();
+  const { add, schools } = useCourses();
   const navigate = useNavigate();
+  const [schoolOptions, setSchoolOptions] = useState([]);
+  const [selectedSchoolId, setSelectedSchoolId] = useState("");
 
   const [form, setForm] = useState({
     code: "",
@@ -21,6 +23,25 @@ export default function CourseCreate() {
     syllabus: null,
     clone_id: "",
   });
+
+  useEffect(() => {
+    const loadSchools = async () => {
+      try {
+        const items = await schools();
+        setSchoolOptions(items);
+        const fallback = items?.[0]?.id;
+        if (fallback) {
+          setSelectedSchoolId(String(fallback));
+        } else {
+          setSelectedSchoolId("");
+        }
+      } catch (err) {
+        console.error("Сургууль ачаалах үед алдаа гарлаа", err);
+      }
+    };
+
+    loadSchools();
+  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -60,8 +81,13 @@ export default function CourseCreate() {
       return;
     }
 
+    if (!selectedSchoolId) {
+      alert("⚠️ Сургууль сонгоно уу!");
+      return;
+    }
+
     try {
-      await add(form);
+      await add(form, selectedSchoolId);
       alert("✅ Хичээл амжилттай үүсгэлээ!");
       navigate("/team1/courses");
     } catch (err) {
@@ -74,6 +100,28 @@ export default function CourseCreate() {
       <h2 className="text-xl font-semibold text-slate-800">➕ Шинэ хичээл үүсгэх</h2>
 
       <form onSubmit={handleSubmit} className="space-y-4">
+        {schoolOptions.length > 0 ? (
+          <div>
+            <label className="block text-sm font-medium mb-1" htmlFor="school">
+              🏫 Сургууль
+            </label>
+            <select
+              id="school"
+              value={selectedSchoolId}
+              onChange={(e) => setSelectedSchoolId(e.target.value)}
+              className="border rounded-lg px-3 py-2 w-full"
+            >
+              {schoolOptions.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name} (ID: {s.id})
+                </option>
+              ))}
+            </select>
+          </div>
+        ) : (
+          <p className="text-slate-500 text-sm">Сургууль олдсонгүй. Эхлээд сургууль нэмнэ үү.</p>
+        )}
+
         <div className="grid md:grid-cols-2 gap-3">
           <input name="code" value={form.code} onChange={handleChange} placeholder="Хичээлийн код" className="border rounded-lg px-3 py-2" />
           <input name="name" value={form.name} onChange={handleChange} placeholder="Хичээлийн нэр" className="border rounded-lg px-3 py-2" />

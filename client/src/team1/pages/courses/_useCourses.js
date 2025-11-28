@@ -56,13 +56,16 @@ const toIsoDate = (value) => {
   return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
 };
 
+const fetchSchools = async () => {
+  const result = await request(`/schools`);
+  return Array.isArray(result?.items) ? result.items : [];
+};
+
 const getDefaultSchoolId = async () => {
   if (cachedSchoolId) return cachedSchoolId;
-  const result = await request(`/schools`);
-  const firstId = result?.items?.[0]?.id;
-  if (!firstId) {
-    throw new Error("Сургуулийн мэдээлэл олдсонгүй");
-  }
+  const schools = await fetchSchools();
+  const firstId = schools?.[0]?.id || null;
+  if (!firstId) return null;
   cachedSchoolId = firstId;
   return firstId;
 };
@@ -86,16 +89,20 @@ const buildCoursePayload = (data = {}) => {
 };
 
 export function useCourses() {
-  const all = async () => {
-    const schoolId = await getDefaultSchoolId();
-    const result = await request(`/schools/${schoolId}/courses`);
+  const all = async (schoolId) => {
+    const targetSchool = schoolId ?? (await getDefaultSchoolId());
+    if (!targetSchool) return [];
+    const result = await request(`/schools/${targetSchool}/courses`);
     return result?.items || [];
   };
 
-  const add = async (course) => {
-    const schoolId = await getDefaultSchoolId();
+  const add = async (course, schoolId) => {
+    const targetSchool = schoolId ?? (await getDefaultSchoolId());
+    if (!targetSchool) {
+      throw new Error("Сургуулийн мэдээлэл олдсонгүй");
+    }
     const payload = buildCoursePayload(course);
-    return request(`/schools/${schoolId}/courses`, {
+    return request(`/schools/${targetSchool}/courses`, {
       method: "POST",
       body: JSON.stringify(payload),
     });
@@ -113,5 +120,7 @@ export function useCourses() {
 
   const remove = async (id) => request(`/courses/${id}`, { method: "DELETE" });
 
-  return { all, add, get, update, remove };
+  const schools = async () => fetchSchools();
+
+  return { all, add, get, update, remove, schools };
 }
