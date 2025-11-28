@@ -61,20 +61,12 @@ export default function CourseDetail() {
             <div>
               <h1 className="text-2xl font-bold text-slate-800">{course.name}</h1>
               <p className="text-sm text-slate-500 mt-1">ID: {course.id}</p>
-              {course.clone_id && (
-                <p className="text-xs text-slate-500">
-                  🧬 Хуучин курсээс хуулбарласан: {course.clone_id}
-                </p>
+              {course.cloned_course_id && (
+                <p className="text-xs text-slate-500">🧬 Хуулбарласан курс ID: {course.cloned_course_id}</p>
               )}
             </div>
-            <span
-              className={`px-3 py-1 text-xs font-semibold rounded-full ${
-                course.status === "Active"
-                  ? "bg-emerald-100 text-emerald-700"
-                  : "bg-slate-200 text-slate-700"
-              }`}
-            >
-              {course.status || "Inactive"}
+            <span className="px-3 py-1 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-700">
+              Backend-ээс уншсан
             </span>
           </div>
 
@@ -87,14 +79,10 @@ export default function CourseDetail() {
           )}
 
           <div className="grid md:grid-cols-2 gap-4">
-            <Info label="🆔 Код" value={course.code} />
-            <Info label="📚 Ангилал" value={course.category} />
-            <Info label="👨‍🏫 Багш" value={course.teacher} />
-            <Info label="🎓 Кредит" value={course.credit} />
-            <Info label="🗓️ Семестр" value={course.semester} />
-            <Info label="📖 Хэлбэр" value={course.format} />
-            <Info label="📅 Эхлэх огноо" value={course.start_date} />
-            <Info label="📅 Дуусах огноо" value={course.end_date} />
+            <Info label="🏫 Сургууль" value={course.school_id} />
+            <Info label="📚 Ангилал ID" value={course.category_id} />
+            <Info label="📅 Эхлэх огноо" value={course.start_on || course.start_date} />
+            <Info label="📅 Дуусах огноо" value={course.end_on || course.end_date} />
           </div>
 
           <div>
@@ -106,9 +94,7 @@ export default function CourseDetail() {
 
           {course.syllabus && course.syllabus.data ? (
             <div className="mt-4">
-              <h3 className="text-lg font-semibold text-slate-800 mb-2">
-                📎 Силлабус файл
-              </h3>
+              <h3 className="text-lg font-semibold text-slate-800 mb-2">📎 Силлабус файл</h3>
               <a
                 href={course.syllabus.data}
                 download={course.syllabus.name}
@@ -118,9 +104,7 @@ export default function CourseDetail() {
               </a>
             </div>
           ) : (
-            <p className="text-slate-500 italic mt-4">
-              📄 Силлабус файл оруулаагүй байна.
-            </p>
+            <p className="text-slate-500 italic mt-4">📄 Силлабус файл оруулаагүй байна.</p>
           )}
 
           <div className="mt-8 border-t pt-6">

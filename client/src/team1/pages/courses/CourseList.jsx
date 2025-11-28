@@ -65,10 +65,13 @@ export default function CourseList() {
               <div className="flex-1">
                 <h3 className="font-semibold text-slate-800">
                   {x.name}{" "}
-                  {x.clone_id && <span className="text-xs text-slate-500 ml-1">🧬 Clone</span>}
+                  {x.cloned_course_id && <span className="text-xs text-slate-500 ml-1">🧬 Хуулбар</span>}
                 </h3>
                 <p className="text-sm text-slate-600">
-                  {x.code} — {x.teacher} — {x.semester}
+                  {x.description?.slice(0, 80) || "Тайлбар оруулаагүй"}
+                </p>
+                <p className="text-xs text-slate-500">
+                  🏫 Сургууль: {x.school_id || "-"} • 📅 {x.start_on || ""}
                 </p>
               </div>
               <div onClick={(e) => e.stopPropagation()} className="flex gap-3">

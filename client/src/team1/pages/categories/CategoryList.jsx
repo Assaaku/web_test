@@ -33,7 +33,7 @@ export default function CategoryList() {
   const byCategory = useMemo(() => {
     const map = new Map();
     for (const c of courses) {
-      const key = c.category?.trim() || "(Uncategorized)";
+      const key = c.category?.trim() || c.category_id || "(Uncategorized)";
       if (!map.has(key)) map.set(key, []);
       map.get(key).push(c);
     }
@@ -49,7 +49,7 @@ export default function CategoryList() {
     const map = new Map();
     for (const [cat, list] of byCategory.entries()) {
       const keep = list.filter((c) =>
-        [c.name, c.code, c.teacher, c.semester, c.category]
+        [c.name, c.code, c.teacher, c.semester, c.category, c.category_id]
           .filter(Boolean)
           .some((s) => String(s).toLowerCase().includes(query))
       );
