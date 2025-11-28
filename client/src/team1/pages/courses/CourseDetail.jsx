@@ -1,15 +1,46 @@
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useCourses } from "./_useCourses";
 
-
+function Info({ label, value }) {
+  return (
+    <div>
+      <p className="text-xs text-slate-500 uppercase tracking-wide">{label}</p>
+      <p className="text-sm font-medium text-slate-800">{value || "-"}</p>
+    </div>
+  );
+}
 
 export default function CourseDetail() {
   const { course_id } = useParams();
   const { get } = useCourses();
   const navigate = useNavigate();
-  const course = get(course_id);
+  const [course, setCourse] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  if (!course) {
+  useEffect(() => {
+    const loadCourse = async () => {
+      setLoading(true);
+      setError("");
+      try {
+        const data = await get(course_id);
+        setCourse(data);
+      } catch (err) {
+        setError("Энэ хичээлийг серверээс уншиж чадсангүй.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadCourse();
+  }, [course_id]);
+
+  if (loading) {
+    return <p className="p-6">Түр хүлээнэ үү...</p>;
+  }
+
+  if (error || !course) {
     return (
       <div className="bg-white rounded-2xl shadow-md p-6 text-center max-w-2xl mx-auto mt-10">
         <p className="text-rose-500 text-lg font-medium mb-3">
@@ -25,10 +56,7 @@ export default function CourseDetail() {
   return (
     <div className="bg-slate-50 min-h-screen py-10">
       <div className="max-w-6xl mx-auto bg-white shadow-lg rounded-2xl p-8 grid md:grid-cols-3 gap-8">
-           {/* <CourseBreadcrumb /> */}
-        {/* --- Зүүн хэсэг: Үндсэн мэдээлэл --- */}
         <div className="md:col-span-2 space-y-6">
-          {/* Гарчиг хэсэг */}
           <div className="flex justify-between border-b pb-3">
             <div>
               <h1 className="text-2xl font-bold text-slate-800">{course.name}</h1>
@@ -50,7 +78,6 @@ export default function CourseDetail() {
             </span>
           </div>
 
-          {/* Зураг байвал */}
           {course.picture && (
             <img
               src={course.picture.data || course.picture}
@@ -59,7 +86,6 @@ export default function CourseDetail() {
             />
           )}
 
-          {/* Үндсэн мэдээлэл */}
           <div className="grid md:grid-cols-2 gap-4">
             <Info label="🆔 Код" value={course.code} />
             <Info label="📚 Ангилал" value={course.category} />
@@ -71,7 +97,6 @@ export default function CourseDetail() {
             <Info label="📅 Дуусах огноо" value={course.end_date} />
           </div>
 
-          {/* Тайлбар */}
           <div>
             <h3 className="font-semibold text-slate-800 mb-2">📄 Тайлбар</h3>
             <p className="text-slate-700 leading-relaxed">
@@ -79,7 +104,6 @@ export default function CourseDetail() {
             </p>
           </div>
 
-          {/* Силлабус файл */}
           {course.syllabus && course.syllabus.data ? (
             <div className="mt-4">
               <h3 className="text-lg font-semibold text-slate-800 mb-2">
@@ -99,7 +123,6 @@ export default function CourseDetail() {
             </p>
           )}
 
-          {/* Хичээлийн агуулга руу линк */}
           <div className="mt-8 border-t pt-6">
             <h3 className="text-lg font-semibold text-slate-800 mb-3">
               📘 Хичээлийн агуулга
@@ -115,64 +138,28 @@ export default function CourseDetail() {
             </Link>
           </div>
 
-          {/* Action товчлуурууд */}
           <div className="flex flex-wrap gap-3 pt-6 border-t mt-6">
             <Link
               to={`/team1/courses/${course.id}/edit`}
-              className="bg-amber-500 text-white px-4 py-2 rounded-lg hover:bg-amber-600"
+              className="px-4 py-2 rounded-lg border text-sm hover:bg-slate-50"
             >
               ✏️ Засах
             </Link>
-            <Link
-              to={`/team1/courses/${course.id}/report`}
-              className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700"
-            >
-              📈 Тайлан
-            </Link>
             <button
-              onClick={() => navigate("/team1/courses")}
-              className="bg-slate-200 text-slate-700 px-4 py-2 rounded-lg hover:bg-slate-300"
+              onClick={() => navigate(-1)}
+              className="px-4 py-2 rounded-lg bg-slate-800 text-white text-sm hover:bg-slate-900"
             >
               ← Буцах
             </button>
           </div>
         </div>
 
-        {/* --- Баруун талын нэмэлт мэдээлэл --- */}
-        <aside className="bg-slate-50 border rounded-xl p-5 space-y-3">
-          <h3 className="font-semibold text-slate-700 border-b pb-2">
-            🔍 Нэмэлт мэдээлэл
-          </h3>
-          <p className="text-sm text-slate-600">
-            🕒 Үүссэн огноо:{" "}
-            <span className="font-medium text-slate-800">
-              {new Date(Number(course.id)).toLocaleDateString()}
-            </span>
-          </p>
-          <p className="text-sm text-slate-600">
-            🧬 Clone ID:{" "}
-            <span className="font-medium text-slate-800">
-              {course.clone_id || "—"}
-            </span>
-          </p>
-          <p className="text-sm text-slate-600">
-            🏫 Тэнхим: {course.department || "Мэдээллийн технологи"}
-          </p>
-          <p className="text-sm text-slate-600">
-            📈 Статус: {course.status || "Inactive"}
-          </p>
+        <aside className="bg-slate-50 rounded-xl p-4 border border-slate-100 space-y-3">
+          <h3 className="text-sm font-semibold text-slate-700">🔑 Эрхийн мэдээлэл</h3>
+          <p className="text-sm text-slate-600">Демо хэрэглэгчээр нэвтэрч token-оо ашиглан backend-ээс өгөгдөл авч байна.</p>
+          <p className="text-xs text-slate-500">API: https://todu.mn/bs/lms/v1/courses/{course.id}</p>
         </aside>
       </div>
-    </div>
-  );
-}
-
-/* --- Дэд компонент --- */
-function Info({ label, value }) {
-  return (
-    <div className="p-3 rounded-xl border bg-slate-50">
-      <p className="text-sm text-slate-500">{label}</p>
-      <p className="text-base font-medium text-slate-800">{value || "—"}</p>
     </div>
   );
 }

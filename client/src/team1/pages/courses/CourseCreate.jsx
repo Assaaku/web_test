@@ -7,8 +7,6 @@ export default function CourseCreate() {
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
-    id: Date.now(),
-    clone_id: "",
     code: "",
     name: "",
     teacher: "",
@@ -21,6 +19,7 @@ export default function CourseCreate() {
     end_date: "",
     picture: null,
     syllabus: null,
+    clone_id: "",
   });
 
   const handleChange = (e) => {
@@ -54,40 +53,25 @@ export default function CourseCreate() {
     reader.readAsDataURL(file);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.name || !form.code) {
       alert("⚠️ Хичээлийн нэр болон кодыг бөглөнө үү!");
       return;
     }
 
-    // clone_id сонгосон бол parent курсээс мэдээлэл авах
-    if (form.clone_id) {
-      const parent = all().find((x) => String(x.id) === String(form.clone_id));
-      if (parent) {
-        const cloned = {
-          ...parent,
-          ...form,
-          id: Date.now(),
-          clone_id: parent.id,
-        };
-        add(cloned);
-        alert("✅ Хуучин курсээс хуулбарлаж үүсгэлээ!");
-        navigate("/team1/courses");
-        return;
-      }
+    try {
+      await add(form);
+      alert("✅ Хичээл амжилттай үүсгэлээ!");
+      navigate("/team1/courses");
+    } catch (err) {
+      alert("Хичээл үүсгэхэд алдаа гарлаа. Серверийн холболтоо шалгана уу.");
     }
-
-    add(form);
-    alert("✅ Хичээл амжилттай үүсгэлээ!");
-    navigate("/team1/courses");
   };
 
   return (
     <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-md p-6 space-y-4">
-      <h2 className="text-xl font-semibold text-slate-800">
-        ➕ Шинэ хичээл үүсгэх
-      </h2>
+      <h2 className="text-xl font-semibold text-slate-800">➕ Шинэ хичээл үүсгэх</h2>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid md:grid-cols-2 gap-3">
@@ -113,18 +97,6 @@ export default function CourseCreate() {
             <label className="block text-sm font-medium mb-1">📅 Дуусах огноо</label>
             <input type="date" name="end_date" value={form.end_date} onChange={handleChange} className="border rounded-lg px-3 py-2 w-full" />
           </div>
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium mb-1">🧬 Хуучин курсээс хуулбарлах</label>
-          <select name="clone_id" value={form.clone_id} onChange={handleChange} className="border rounded-lg px-3 py-2 w-full">
-            <option value="">-- Сонгоогүй --</option>
-            {all().map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name} ({c.code})
-              </option>
-            ))}
-          </select>
         </div>
 
         <div>

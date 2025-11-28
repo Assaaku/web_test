@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCourses } from "./_useCourses";
 
@@ -6,30 +6,55 @@ export default function CourseList() {
   const { all, remove } = useCourses();
   const navigate = useNavigate();
   const [courses, setCourses] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  useEffect(() => setCourses(all()), []);
+  useEffect(() => {
+    const fetchCourses = async () => {
+      setLoading(true);
+      setError("");
+      try {
+        const data = await all();
+        setCourses(Array.isArray(data) ? data : []);
+      } catch (err) {
+        setError("Хичээлүүдийг серверээс уншиж чадсангүй.");
+      } finally {
+        setLoading(false);
+      }
+    };
 
-  const handleDelete = (id, name) => {
+    fetchCourses();
+  }, []);
+
+  const handleDelete = async (id, name) => {
     if (confirm(`“${name}” устгах уу?`)) {
-      remove(id);
-      setCourses(all());
+      try {
+        await remove(id);
+        const data = await all();
+        setCourses(Array.isArray(data) ? data : []);
+      } catch (err) {
+        alert("Устгах үеэр алдаа гарлаа. Дахин оролдож үзнэ үү.");
+      }
     }
   };
 
   return (
-    
     <div className="bg-white rounded-2xl shadow-md p-6 space-y-4">
-        {/* <CourseBreadcrumb /> */}
       <h2 className="text-xl font-semibold text-slate-800">📚 Хичээлүүдийн жагсаалт</h2>
 
-      {courses.length === 0 ? (
+      {loading && <p className="text-slate-500">Түр хүлээнэ үү...</p>}
+      {error && <p className="text-rose-500">{error}</p>}
+
+      {!loading && !error && courses.length === 0 ? (
         <p className="text-slate-500 italic">
           Хичээл олдсонгүй.{" "}
           <Link to="/team1/courses/create" className="text-blue-600 hover:underline">
             Шинэ хичээл үүсгэх
           </Link>
         </p>
-      ) : (
+      ) : null}
+
+      {!loading && !error && courses.length > 0 && (
         <ul className="space-y-3">
           {courses.map((x) => (
             <li

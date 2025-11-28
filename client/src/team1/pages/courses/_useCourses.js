@@ -1,33 +1,22 @@
-const KEY = "courses_v3";
+import { fetchData } from "../../../utils/fetchData";
+
+const BASE_URL = "https://todu.mn/bs/lms/v1";
 
 export function useCourses() {
-  const all = () => {
-    const raw = localStorage.getItem(KEY);
-    return raw ? JSON.parse(raw) : [];
-  };
+  const all = async () =>
+    fetchData(`${BASE_URL}/courses`, "GET", undefined, true) || [];
 
-  const add = (course) => {
-    const list = all();
-    localStorage.setItem(KEY, JSON.stringify([...list, course]));
-  };
+  const add = async (course) =>
+    fetchData(`${BASE_URL}/courses`, "POST", course, true);
 
-  const get = (id) => {
-    const list = all();
-    const course = list.find((c) => String(c.id) === String(id));
-    return course ? { ...course } : null; // ✨ spread copy хийх нь зайлшгүй
-  };
+  const get = async (id) =>
+    fetchData(`${BASE_URL}/courses/${id}`, "GET", undefined, true);
 
-  const update = (id, updated) => {
-    const list = all().map((c) =>
-      String(c.id) === String(id) ? { ...c, ...updated } : c
-    );
-    localStorage.setItem(KEY, JSON.stringify(list));
-  };
+  const update = async (id, updated) =>
+    fetchData(`${BASE_URL}/courses/${id}`, "PUT", updated, true);
 
-  const remove = (id) => {
-    const list = all().filter((c) => String(c.id) !== String(id));
-    localStorage.setItem(KEY, JSON.stringify(list));
-  };
+  const remove = async (id) =>
+    fetchData(`${BASE_URL}/courses/${id}`, "DELETE", undefined, true);
 
   return { all, add, get, update, remove };
 }
