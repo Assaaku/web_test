@@ -159,13 +159,13 @@ export default function SchoolReport() {
           <h2 className="text-blue-900 text-sm font-semibold">LMS Admin Panel</h2>
         </div>
         <nav className="space-y-2">
-          <a href="/schools" className="block px-3 py-2 rounded-md hover:bg-blue-100 text-gray-700 text-sm">
+          <a href="/team1/schools" className="block px-3 py-2 rounded-md hover:bg-blue-100 text-gray-700 text-sm">
             Сургуулиуд
           </a>
-          <a href="/schools/create" className="block px-3 py-2 rounded-md hover:bg-blue-100 text-gray-700 text-sm">
+          <a href="/team1/schools/create" className="block px-3 py-2 rounded-md hover:bg-blue-100 text-gray-700 text-sm">
             Шинэ сургууль нэмэх
           </a>
-          <a href="/report" className="block px-3 py-2 rounded-md hover:bg-blue-100 text-gray-700 text-sm">
+          <a href="/team1/report" className="block px-3 py-2 rounded-md hover:bg-blue-100 text-gray-700 text-sm">
             Тайлан
           </a>
         </nav>

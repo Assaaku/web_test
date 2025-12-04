@@ -66,7 +66,7 @@ export default function SchoolCreate() {
   const handleSave = () => {
     console.log("New school created:", school);
     alert("Шинэ сургууль нэмэгдлээ!");
-    navigate("/schools");
+    navigate("/team1/schools");
   };
 
   const filteredCategories = allCategories.filter((cat) =>
@@ -88,13 +88,13 @@ export default function SchoolCreate() {
 
         <nav className="space-y-2">
           <a
-            href="/schools"
+            href="/team1/schools"
             className="block px-3 py-2 rounded-md hover:bg-blue-100 text-gray-700 text-sm"
           >
             Сургуулиуд
           </a>
           <a
-            href="/schools/create"
+            href="/team1/schools/create"
             className="block px-3 py-2 rounded-md hover:bg-blue-100 text-gray-700 text-sm"
           >
             Шинэ сургууль нэмэх

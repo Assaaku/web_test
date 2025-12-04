@@ -1,5 +1,9 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
+import { AuthProvider, useAuth } from "./context/AuthContext";
+import ProtectedRoute from "./components/auth/ProtectedRoute";
+import LoginPage from "./pages/auth/Login";
+import Dashboard from "./pages/Dashboard";
 
 // --- Courses ---
 import CourseList from "./pages/courses/CourseList";
@@ -20,43 +24,177 @@ import SchoolCreate from "./pages/SchoolCreate";
 import SchoolView from "./pages/SchoolView";
 import SchoolReport from "./pages/SchoolReport";
 import SchoolEdit from "./pages/SchoolEdit";
+import UserList from "./pages/admin/UserList";
 
-export default function Index() {
+const Shell = () => {
+  const { user } = useAuth();
+  const location = useLocation();
+  const mainPadding = user ? "flex-1 ml-64 p-4" : "flex-1 p-4";
+
   return (
     <div className="min-h-screen bg-slate-50 flex">
-      {/* --- Sidebar --- */}
       <Navbar />
+      <main className={mainPadding}>
+        <Routes location={location}>
+          <Route path="login" element={<LoginPage />} />
 
-      {/* --- Main content --- */}
-      <main className="flex-1 ml-64 p-2">
-        <Routes>
+          <Route
+            path="dashboard"
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+
           {/* === COURSES === */}
-          <Route index element={<Navigate to="courses" replace />} />
-          <Route path="courses" element={<CourseList />} />
-          <Route path="courses/create" element={<CourseCreate />} />
-          <Route path="courses/:course_id" element={<CourseDetail />} />
-          <Route path="courses/:course_id/edit" element={<CourseEdit />} />
-          <Route path="courses/:course_id/report" element={<CourseReport />} />
-          <Route path="categories" element={<CategoryList />} />
+          <Route
+            path="courses"
+            element={
+              <ProtectedRoute>
+                <CourseList />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="courses/create"
+            element={
+              <ProtectedRoute roles={["admin", "schooladmin", "schoolteacher"]}>
+                <CourseCreate />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="courses/:course_id"
+            element={
+              <ProtectedRoute>
+                <CourseDetail />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="courses/:course_id/edit"
+            element={
+              <ProtectedRoute roles={["admin", "schooladmin", "schoolteacher"]}>
+                <CourseEdit />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="courses/:course_id/report"
+            element={
+              <ProtectedRoute roles={["admin", "schooladmin", "schoolteacher"]}>
+                <CourseReport />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="categories"
+            element={
+              <ProtectedRoute>
+                <CategoryList />
+              </ProtectedRoute>
+            }
+          />
 
           {/* === LESSONS === */}
-          <Route path="courses/:course_id/lessons" element={<LessonsList />} />
-          <Route path="courses/:course_id/lessons/create" element={<CreateLesson />} />
-          <Route path="courses/:course_id/lessons/:lesson_id" element={<LessonDetails />} />
-          <Route path="courses/:course_id/lessons/:lesson_id/edit" element={<EditLesson />} />
+          <Route
+            path="courses/:course_id/lessons"
+            element={
+              <ProtectedRoute>
+                <LessonsList />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="courses/:course_id/lessons/create"
+            element={
+              <ProtectedRoute roles={["admin", "schooladmin", "schoolteacher"]}>
+                <CreateLesson />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="courses/:course_id/lessons/:lesson_id"
+            element={
+              <ProtectedRoute>
+                <LessonDetails />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="courses/:course_id/lessons/:lesson_id/edit"
+            element={
+              <ProtectedRoute roles={["admin", "schooladmin", "schoolteacher"]}>
+                <EditLesson />
+              </ProtectedRoute>
+            }
+          />
 
           {/* === SCHOOLS === */}
-          {/* cleaned after previous merge conflict to keep relative paths only */}
-          <Route path="schools" element={<SchoolsList />} />
-          <Route path="schools/create" element={<SchoolCreate />} />
-          <Route path="schools/:school_id" element={<SchoolView />} />
-          <Route path="schools/:school_id/report" element={<SchoolReport />} />
-          <Route path="schools/:school_id/edit" element={<SchoolEdit />} />
+          <Route
+            path="schools"
+            element={
+              <ProtectedRoute roles={["admin", "schooladmin"]}>
+                <SchoolsList />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="schools/create"
+            element={
+              <ProtectedRoute roles={["admin", "schooladmin"]}>
+                <SchoolCreate />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="schools/:school_id"
+            element={
+              <ProtectedRoute roles={["admin", "schooladmin"]}>
+                <SchoolView />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="schools/:school_id/report"
+            element={
+              <ProtectedRoute roles={["admin", "schooladmin"]}>
+                <SchoolReport />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="schools/:school_id/edit"
+            element={
+              <ProtectedRoute roles={["admin", "schooladmin"]}>
+                <SchoolEdit />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* === ADMIN === */}
+          <Route
+            path="users"
+            element={
+              <ProtectedRoute roles={["admin"]}>
+                <UserList />
+              </ProtectedRoute>
+            }
+          />
 
           {/* === FALLBACK === */}
-          <Route path="*" element={<Navigate to="courses" replace />} />
+          <Route path="*" element={<Navigate to={user ? "dashboard" : "login"} replace />} />
         </Routes>
       </main>
     </div>
+  );
+};
+
+export default function Index() {
+  return (
+    <AuthProvider>
+      <Shell />
+    </AuthProvider>
   );
 }

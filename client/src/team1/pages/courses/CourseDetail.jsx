@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useCourses } from "./_useCourses";
+import { API_BASE_URL } from "../../config/api";
 
 function Info({ label, value }) {
   return (
@@ -141,7 +142,7 @@ export default function CourseDetail() {
         <aside className="bg-slate-50 rounded-xl p-4 border border-slate-100 space-y-3">
           <h3 className="text-sm font-semibold text-slate-700">🔑 Эрхийн мэдээлэл</h3>
           <p className="text-sm text-slate-600">Демо хэрэглэгчээр нэвтэрч token-оо ашиглан backend-ээс өгөгдөл авч байна.</p>
-          <p className="text-xs text-slate-500">API: https://todu.mn/bs/lms/v1/courses/{course.id}</p>
+          <p className="text-xs text-slate-500">API: {API_BASE_URL}/courses/{course.id}</p>
         </aside>
       </div>
     </div>
