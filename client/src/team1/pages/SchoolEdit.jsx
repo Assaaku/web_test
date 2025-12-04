@@ -198,7 +198,7 @@ export default function SchoolEdit() {
     // In real app: send updated `school` to backend
     console.log("Saved school data:", school);
     alert("Сургуулийн мэдээлэл хадгалагдлаа!");
-    navigate(`/schools/${school.id}`);
+    navigate(`/team1/schools/${school.id}`);
   };
 
   return (
@@ -216,13 +216,13 @@ export default function SchoolEdit() {
 
         <nav className="space-y-2">
           <a
-            href="/schools"
+            href="/team1/schools"
             className="block px-3 py-2 rounded-md hover:bg-blue-100 text-gray-700 text-sm"
           >
             Сургуулиуд
           </a>
           <a
-            href="/schools/create"
+            href="/team1/schools/create"
             className="block px-3 py-2 rounded-md hover:bg-blue-100 text-gray-700 text-sm"
           >
             Шинэ сургууль нэмэх
