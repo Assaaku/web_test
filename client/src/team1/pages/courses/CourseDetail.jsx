@@ -13,7 +13,8 @@ function Info({ label, value }) {
 }
 
 export default function CourseDetail() {
-  const { course_id } = useParams();
+  const params = useParams();
+  const courseId = params.course_id || params.courseId;
   const { get } = useCourses();
   const navigate = useNavigate();
   const [course, setCourse] = useState(null);
@@ -21,11 +22,16 @@ export default function CourseDetail() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    if (!courseId) {
+      setError("Курсийн ID олдсонгүй.");
+      setLoading(false);
+      return;
+    }
     const loadCourse = async () => {
       setLoading(true);
       setError("");
       try {
-        const data = await get(course_id);
+        const data = await get(courseId);
         setCourse(data);
       } catch (err) {
         setError("Энэ хичээлийг серверээс уншиж чадсангүй.");
@@ -35,7 +41,7 @@ export default function CourseDetail() {
     };
 
     loadCourse();
-  }, [course_id]);
+  }, [courseId]);
 
   if (loading) {
     return <p className="p-6">Түр хүлээнэ үү...</p>;

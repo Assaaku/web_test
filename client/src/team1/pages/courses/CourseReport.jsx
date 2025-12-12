@@ -4,17 +4,23 @@ import { fetchCourse } from "../../api/courses";
 import CourseReportSection from "../../components/reports/CourseReportSection";
 
 export default function CourseReport() {
-  const { course_id } = useParams();
+  const params = useParams();
+  const courseId = params.course_id || params.courseId;
   const [course, setCourse] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!courseId) {
+      setError("Курсийн ID олдсонгүй.");
+      setLoading(false);
+      return;
+    }
     const load = async () => {
       setLoading(true);
       setError("");
       try {
-        const data = await fetchCourse(course_id);
+        const data = await fetchCourse(courseId);
         setCourse(data);
       } catch (err) {
         setError(err?.message || "Курсийн мэдээлэл уншиж чадсангүй.");
@@ -23,14 +29,14 @@ export default function CourseReport() {
       }
     };
     load();
-  }, [course_id]);
+  }, [courseId]);
 
   if (loading) return <p className="p-6">Түр хүлээнэ үү...</p>;
   if (error || !course)
     return (
       <div className="p-6 text-center">
         <p className="text-rose-500 mb-3">{error || "Курс олдсонгүй."}</p>
-        <Link to={`/team1/courses/${course_id}`} className="text-blue-600 hover:underline text-sm">
+        <Link to={`/team1/courses/${courseId}`} className="text-blue-600 hover:underline text-sm">
           ← Буцах
         </Link>
       </div>

@@ -3,7 +3,9 @@ import { useNavigate, useParams } from "react-router-dom";
 
 const EditLesson = () => {
   const navigate = useNavigate();
-  const { course_id, lesson_id } = useParams();
+  const params = useParams();
+  const courseId = params.course_id || params.courseId;
+  const lessonId = params.lesson_id || params.lessonId;
 
   const [lesson, setLesson] = useState({
     name: "",
@@ -24,7 +26,7 @@ const EditLesson = () => {
       startDate: "2025-09-14",
       endDate: "2025-12-14",
     });
-  }, [lesson_id]);
+  }, [lessonId]);
 
   const handleChange = (e) => {
     setLesson({ ...lesson, [e.target.name]: e.target.value });
@@ -33,7 +35,7 @@ const EditLesson = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log("Updated lesson:", lesson);
-    navigate(`/courses/${course_id}/lessons/${lesson_id}`);
+    navigate(`/team1/courses/${courseId}/lessons/${lessonId}`);
   };
 
   return (

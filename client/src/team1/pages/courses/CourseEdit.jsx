@@ -10,7 +10,8 @@ const toDateInput = (value) => {
 };
 
 export default function CourseEdit() {
-  const { course_id } = useParams();
+  const params = useParams();
+  const courseId = params.course_id || params.courseId;
   const { get, update } = useCourses();
   const navigate = useNavigate();
 
@@ -20,11 +21,16 @@ export default function CourseEdit() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    if (!courseId) {
+      setError("Курсийн ID олдсонгүй.");
+      setLoading(false);
+      return;
+    }
     const loadCourse = async () => {
       setLoading(true);
       setError("");
       try {
-        const data = await get(course_id);
+        const data = await get(courseId);
         setForm({
           ...data,
           start_date: toDateInput(data.start_on || data.start_date),
@@ -38,7 +44,7 @@ export default function CourseEdit() {
     };
 
     loadCourse();
-  }, [course_id]);
+  }, [courseId]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -91,9 +97,9 @@ export default function CourseEdit() {
         picture: form.picture,
         syllabus: form.syllabus,
       };
-      await update(course_id, payload);
+      await update(courseId, payload);
       alert("✅ Хичээл амжилттай шинэчлэгдлээ!");
-      navigate(`/team1/courses/${course_id}`);
+      navigate(`/team1/courses/${courseId}`);
     } catch (err) {
       alert("Шинэчлэх үед алдаа гарлаа. Эрхээ шалгана уу.");
     } finally {
