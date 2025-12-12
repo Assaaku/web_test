@@ -60,3 +60,16 @@ export async function request(path, { method = "GET", body, headers = {}, token,
 
   return data;
 }
+
+/** Normalize ORDS list response to a plain array */
+export const normalizeItems = (value) => {
+  if (!value) return [];
+  if (Array.isArray(value)) return value;
+  if (Array.isArray(value.items)) return value.items;
+  return [];
+};
+
+export const apiGet = (path, opts = {}) => request(path, { ...opts, method: "GET" });
+export const apiPost = (path, body, opts = {}) => request(path, { ...opts, method: "POST", body });
+export const apiPut = (path, body, opts = {}) => request(path, { ...opts, method: "PUT", body });
+export const apiDelete = (path, opts = {}) => request(path, { ...opts, method: "DELETE" });

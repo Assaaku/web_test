@@ -17,7 +17,7 @@
    ```
 
 ## API тохиргоо
-- `src/team1/config/api.js` файл дахь `API_BASE_URL` утгыг `.env`-ээр өөрчлөх боломжтой. Хэрэв `VITE_TEAM1_API_BASE_URL` хувьсагч оноогоогүй бол анхдагчаар `https://todu.mn/bs/lms/v1` ашиглана.
+- `src/team1/config/api.js` файл дахь `API_BASE_URL` утгыг `.env`-ээр өөрчлөх боломжтой. `VITE_API_BASE_URL` (эсвэл хуучин `VITE_TEAM1_API_BASE_URL`) хувьсагч оноогоогүй бол анхдагчаар `https://todu.mn/bs/lms/v1` ашиглана.
 - Токенүүдийг Team1-д зориулсан `team1_access_token` түлхүүрээр `localStorage`-т хадгална.
 
 ## Нэвтрэх эрхүүд

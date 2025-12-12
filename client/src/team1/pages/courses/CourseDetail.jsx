@@ -130,6 +130,12 @@ export default function CourseDetail() {
             >
               ✏️ Засах
             </Link>
+            <Link
+              to={`/team1/courses/${course.id}/report`}
+              className="px-4 py-2 rounded-lg border text-sm hover:bg-slate-50"
+            >
+              📊 Тайлан
+            </Link>
             <button
               onClick={() => navigate(-1)}
               className="px-4 py-2 rounded-lg bg-slate-800 text-white text-sm hover:bg-slate-900"

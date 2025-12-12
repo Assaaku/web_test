@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { to: "/team1/courses/create", label: "Шинэ хичээл", roles: ["admin", "schooladmin", "schoolteacher"] },
   { to: "/team1/categories", label: "Ангилал", roles: null },
   { to: "/team1/schools", label: "Сургуулиуд", roles: ["admin", "schooladmin"] },
+  { to: "/team1/report", label: "Тайлан", roles: ["admin", "schooladmin"] },
   { to: "/team1/users", label: "Хэрэглэгчид", roles: ["admin"] },
 ];
 

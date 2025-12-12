@@ -2,6 +2,13 @@ import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useCourses } from "./_useCourses";
 
+const toDateInput = (value) => {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toISOString().slice(0, 10);
+};
+
 export default function CourseEdit() {
   const { course_id } = useParams();
   const { get, update } = useCourses();
@@ -18,7 +25,11 @@ export default function CourseEdit() {
       setError("");
       try {
         const data = await get(course_id);
-        setForm(data);
+        setForm({
+          ...data,
+          start_date: toDateInput(data.start_on || data.start_date),
+          end_date: toDateInput(data.end_on || data.end_date),
+        });
       } catch (err) {
         setError("Хичээл уншихад алдаа гарлаа.");
       } finally {
@@ -67,7 +78,20 @@ export default function CourseEdit() {
 
     try {
       setSaving(true);
-      await update(course_id, form);
+      const payload = {
+        name: form.name,
+        code: form.code,
+        description: form.description,
+        teacher: form.teacher,
+        credit: form.credit,
+        format: form.format,
+        category_id: form.category_id || form.category,
+        start_on: form.start_date,
+        end_on: form.end_date,
+        picture: form.picture,
+        syllabus: form.syllabus,
+      };
+      await update(course_id, payload);
       alert("✅ Хичээл амжилттай шинэчлэгдлээ!");
       navigate(`/team1/courses/${course_id}`);
     } catch (err) {
