@@ -165,6 +165,14 @@ const Shell = () => {
             }
           />
           <Route
+            path="report"
+            element={
+              <ProtectedRoute roles={["admin", "schooladmin"]}>
+                <SchoolReport />
+              </ProtectedRoute>
+            }
+          />
+          <Route
             path="schools/:school_id/edit"
             element={
               <ProtectedRoute roles={["admin", "schooladmin"]}>

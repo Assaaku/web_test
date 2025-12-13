@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 
 export default function LessonsList() {
-    const { course_id } = useParams();
+    const params = useParams();
+    const courseId = params.course_id || params.courseId;
     const navigate = useNavigate();
     const [tab, setTab] = useState("Хичээл");
 
@@ -116,7 +117,7 @@ export default function LessonsList() {
                             ← Буцах
                         </button>
                         <Link
-                            to={`/courses/${course_id}/lessons/create`}
+                            to={`/team1/courses/${courseId}/lessons/create`}
                             className="px-3 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 text-sm"
                         >
                             ➕ Шинэ хичээл нэмэх
@@ -135,21 +136,21 @@ export default function LessonsList() {
                                     return (
                                         <div
                                             key={`${w.week}-${lesson}`}
-                                            onClick={() => navigate(`/courses/${course_id}/lessons/${lesson_id}`)}
+                                            onClick={() => navigate(`/team1/courses/${courseId}/lessons/${lesson_id}`)}
                                             className="border border-gray-200 rounded-lg px-4 py-3 bg-white hover:shadow-md transition cursor-pointer hover:bg-blue-50"
                                         >
                                             <div className="flex items-center justify-between">
                                                 <div className="font-medium text-slate-900">{lesson}</div>
                                                 <div className="flex gap-2">
                                                     <Link
-                                                        to={`/courses/${course_id}/lessons/${lesson_id}`}
+                                                        to={`/team1/courses/${courseId}/lessons/${lesson_id}`}
                                                         onClick={(e) => e.stopPropagation()}
                                                         className="text-sm px-3 py-1.5 rounded-lg border hover:bg-slate-50"
                                                     >
                                                         Дэлгэрэнгүй
                                                     </Link>
                                                     <Link
-                                                        to={`/courses/${course_id}/lessons/${lesson_id}/edit`}
+                                                        to={`/team1/courses/${courseId}/lessons/${lesson_id}/edit`}
                                                         onClick={(e) => e.stopPropagation()}
                                                         className="text-sm px-3 py-1.5 rounded-lg border hover:bg-slate-50"
                                                     >

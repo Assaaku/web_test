@@ -3,7 +3,9 @@ import React, { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 
 const LessonDetailPage = () => {
-    const { course_id, lesson_id } = useParams();
+    const params = useParams();
+    const courseId = params.course_id || params.courseId;
+    const lessonId = params.lesson_id || params.lessonId;
     const [file, setFile] = useState(null);
 
     const handleFileChange = (e) => setFile(e.target.files[0]);
@@ -61,7 +63,7 @@ const LessonDetailPage = () => {
                 {/* EXISTING HEADER (kept) */}
                 <div className="flex justify-between items-center mb-6">
                     <h2 className="text-lg font-semibold">
-                        Lab {lesson_id} Getting started on programming
+                        Lab {lessonId} Getting started on programming
                     </h2>
 
                     <div className="flex items-center gap-4">

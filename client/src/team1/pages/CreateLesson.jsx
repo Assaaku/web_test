@@ -2,7 +2,8 @@ import { useParams } from "react-router-dom";
 import { useState } from "react";
 
 const CreateLessonPage = () => {
-  const { course_id } = useParams(); 
+  const params = useParams();
+  const courseId = params.course_id || params.courseId;
   const [fileName, setFileName] = useState(null);
 
   const handleFileChange = (e) => {

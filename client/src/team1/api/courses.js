@@ -1,4 +1,4 @@
-import { request } from "./http";
+import { apiDelete, apiGet, apiPost, apiPut, normalizeItems, request } from "./http";
 import { fetchSchools } from "./schools";
 
 let cachedSchoolId = null;
@@ -37,19 +37,26 @@ const getDefaultSchoolId = async () => {
 export const fetchCourses = async (schoolId) => {
   const targetSchool = schoolId ?? (await getDefaultSchoolId());
   if (!targetSchool) return [];
-  const result = await request(`/schools/${targetSchool}/courses`);
-  return result?.items || [];
+  const result = await apiGet(`/schools/${targetSchool}/courses`);
+  return normalizeItems(result);
 };
 
-export const fetchCourse = (courseId) => request(`/courses/${courseId}`);
+export const fetchCourse = (courseId) => apiGet(`/courses/${courseId}`);
 
 export const createCourse = async (payload, schoolId) => {
   const targetSchool = schoolId ?? (await getDefaultSchoolId());
   if (!targetSchool) throw new Error("Сургууль олдсонгүй");
-  return request(`/schools/${targetSchool}/courses`, { method: "POST", body: buildCoursePayload(payload) });
+  return apiPost(`/schools/${targetSchool}/courses`, buildCoursePayload(payload));
 };
 
-export const updateCourse = (courseId, payload) =>
-  request(`/courses/${courseId}`, { method: "PUT", body: buildCoursePayload(payload) });
+export const updateCourse = (courseId, payload) => apiPut(`/courses/${courseId}`, buildCoursePayload(payload));
 
-export const deleteCourse = (courseId) => request(`/courses/${courseId}`, { method: "DELETE" });
+export const deleteCourse = (courseId) => apiDelete(`/courses/${courseId}`);
+
+// Gradebook/reporting helpers
+export const fetchCourseGradebook = (courseId) => apiGet(`/courses/${courseId}/gradebook`);
+export const fetchCourseAttendances = (courseId) => apiGet(`/courses/${courseId}/gradebook/attendances`);
+export const fetchCourseExams = (courseId) => apiGet(`/courses/${courseId}/gradebook/exams`);
+export const fetchCourseSubmissions = (courseId) => apiGet(`/courses/${courseId}/gradebook/submissions`);
+export const fetchCourseLessons = (courseId) => apiGet(`/courses/${courseId}/lessons`).then(normalizeItems);
+export const fetchCourseUsers = (courseId) => apiGet(`/courses/${courseId}/users`).then(normalizeItems);
